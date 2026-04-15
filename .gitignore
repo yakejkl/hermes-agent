@@ -27,7 +27,6 @@ run_datagen_kimik2-thinking.sh
 run_datagen_megascience_glm4-6.sh
 run_datagen_sonnet.sh
 source-data/*
-run_datagen_megascience_glm4-6.sh
 data/*
 node_modules/
 browser-use/
@@ -37,10 +36,13 @@ agent-browser/
 *.pem
 privvy*
 images/
-__pycache__/
 hermes_agent.egg-info/
 wandb/
 testlogs
+completions/
+canvas/
+runtime/
+security-reports/
 
 # CLI config (may contain sensitive SSH paths)
 cli-config.yaml
@@ -58,3 +60,44 @@ mini-swe-agent/
 # Nix
 .direnv/
 result
+
+# Sensitive auth (tokens rotate, don't backup)
+agents/*/agent/auth-profiles.json
+agents/*/agent/auth.json
+credentials/*.json
+
+# Large workspace dirs (managed separately)
+workspace/
+workspace-deep/
+workspace-forge/
+workspace-prism/
+workspace-shield/
+workspace-*/
+
+# Sessions (ephemeral)
+sessions/
+subagents/
+agents/*/sessions/
+
+# Browser cache
+browser/
+
+# Runtime/state noise
+cron/runs/
+delivery-queue/failed/
+healthcheck-state/
+memory/*.sqlite
+memory/*.sqlite-*
+devices/paired.json
+exec-approvals.json
+identity/device-auth.json
+update-check.json
+openclaw.json.pre-validate
+
+# Experimental / sidecar dirs
+control-ui/
+discord/
+recovery-20260330/
+
+# Archived local experiments
+skills/claude-code/
